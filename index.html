@@ -80,6 +80,7 @@ body[data-lang="ar"] .lanes{letter-spacing:0;text-transform:none;font-size:.8rem
 }
 .contact a:hover{color:var(--text)}
 .contact i{color:var(--purple);width:16px;font-size:.8rem;text-align:center}
+.ltr{direction:ltr;unicode-bidi:isolate;display:inline-block}
 .nav{display:flex;flex-direction:column;gap:1px}
 .nav a{
   display:flex;align-items:center;gap:10px;
@@ -131,6 +132,7 @@ section{margin-bottom:64px}
 .card:hover{border-color:rgba(139,92,246,.45);transform:translateY(-3px)}
 .card figure{margin:0;background:#0b0813;border-bottom:1px solid var(--line)}
 .card figure img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top center}
+.card figure.shot img{object-fit:contain;background:#0b0813}
 .card figcaption{
   padding:8px 16px;font-size:.7rem;color:var(--muted);
   border-top:1px solid var(--line);background:rgba(255,255,255,.02);
@@ -221,6 +223,13 @@ body[data-lang="ar"] .eyebrow{letter-spacing:0;text-transform:none;font-size:.78
   .grid{grid-template-columns:1fr}
 }
 @media (max-width:640px){
+  .avatar{width:88px;height:88px;border-radius:20px}
+  .name{font-size:1.15rem}
+  .sidebar{padding:20px 18px 18px;gap:12px}
+  .contact{flex-direction:row;flex-wrap:wrap;justify-content:center;gap:4px 16px;max-width:100%}
+  .contact a,.contact span{padding:4px 0;font-size:.78rem}
+  .nav{gap:4px 16px}
+  .social{margin-top:0}
   .gallery{grid-template-columns:repeat(2,minmax(0,1fr))}
   .gallery a:first-child{grid-column:span 2;grid-row:auto;aspect-ratio:4/3}
   .elsewhere{grid-template-columns:1fr}
@@ -242,8 +251,8 @@ body[data-lang="ar"] .eyebrow{letter-spacing:0;text-transform:none;font-size:.78
     </p>
     <div class="divider"></div>
     <div class="contact">
-      <a href="mailto:halhaldfrawy0@gmail.com"><i class="fas fa-envelope"></i> halhaldfrawy0@gmail.com</a>
-      <a href="tel:+201012721104"><i class="fas fa-phone"></i> +20 101 272 1104</a>
+      <a href="mailto:halhaldfrawy0@gmail.com"><i class="fas fa-envelope"></i> <span class="ltr">halhaldfrawy0@gmail.com</span></a>
+      <a href="tel:+201012721104"><i class="fas fa-phone"></i> <span class="ltr">+20 101 272 1104</span></a>
       <span><i class="fas fa-location-dot"></i> <span class="en">Beheira, Egypt</span><span class="ar">البحيرة، مصر</span></span>
     </div>
     <div class="divider"></div>
@@ -302,7 +311,7 @@ body[data-lang="ar"] .eyebrow{letter-spacing:0;text-transform:none;font-size:.78
         </article>
 
         <article class="card">
-          <figure><img src="assets/projects/8-ap-dashboard.jpg" alt="Access Point Dashboard running on sample data" loading="lazy"></figure>
+          <figure class="shot"><img src="assets/projects/8-ap-dashboard.jpg" alt="Access Point Dashboard running on sample data" loading="lazy"></figure>
           <div class="card-body">
             <span class="eyebrow"><span class="en">Systems · Networking</span><span class="ar">أنظمة · شبكات</span></span>
             <h3><span class="en">Access Point Dashboard</span><span class="ar">لوحة نقاط الوصول</span></h3>
@@ -315,7 +324,7 @@ body[data-lang="ar"] .eyebrow{letter-spacing:0;text-transform:none;font-size:.78
         </article>
 
         <article class="card">
-          <figure><img src="2-ams-card.jpg" alt="Assistant Management System, teaching assistants page"></figure>
+          <figure class="shot"><img src="2-ams-card.jpg" alt="Assistant Management System, teaching assistants page"></figure>
           <div class="card-body">
             <span class="eyebrow"><span class="en">Systems · Interface design</span><span class="ar">أنظمة · تصميم واجهات</span></span>
             <h3><span class="en">Assistant Management System</span><span class="ar">نظام إدارة المعيدين</span></h3>
@@ -484,8 +493,8 @@ body[data-lang="ar"] .eyebrow{letter-spacing:0;text-transform:none;font-size:.78
           <a class="btn btn-ghost" href="tel:+201012721104"><i class="fas fa-phone"></i> <span class="en">Call me</span><span class="ar">اتصل بي</span></a>
         </div>
         <div class="contact-details">
-          <a href="mailto:halhaldfrawy0@gmail.com">halhaldfrawy0@gmail.com</a>
-          <a href="tel:+201012721104">+20 101 272 1104</a>
+          <a class="ltr" href="mailto:halhaldfrawy0@gmail.com">halhaldfrawy0@gmail.com</a>
+          <a class="ltr" href="tel:+201012721104">+20 101 272 1104</a>
         </div>
       </div>
     </section>
