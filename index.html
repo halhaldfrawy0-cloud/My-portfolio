@@ -4,233 +4,517 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Hala Eldefrawy | Landscape Design, Web Development &amp; Design, Systems, Mobile Apps</title>
-<meta name="description" content="Portfolio of Hala Eldefrawy: landscape design, web development and design, systems and mobile apps.">
+<meta name="description" content="Portfolio of Hala Eldefrawy: landscape design, web development and design, systems and mobile apps. Selected projects, design work and documents.">
+<meta name="theme-color" content="#08060f">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
-        :root {
-            --primary: #8b5cf6;
-            --primary-light: #a78bfa;
-            --bg-dark: #030712;
-            --card-bg: #111827;
-            --text-white: #ffffff;
-            --text-gray: #9ca3af;
-            --border-color: #1f2937;
-        }
-
-        body { font-family: 'Inter', sans-serif; background-color: var(--bg-dark); color: var(--text-white); margin: 0; display: flex; min-height: 100vh; }
-
-        /* --- Sidebar التفاعلي --- */
-        .sidebar {
-            width: 350px; height: 100vh; position: fixed; left: 0; top: 0;
-            background: var(--card-bg); border-right: 1px solid var(--border-color);
-            padding: 40px 30px; display: flex; flex-direction: column; align-items: center; box-sizing: border-box;
-            overflow-y: auto;
-        }
-
-        .img-container {
-            width: 160px; height: 160px; border-radius: 30px; border: 3px solid var(--primary);
-            margin: 0 auto 20px; overflow: hidden; background: #1a1f2e;
-            transition: all 0.5s ease;
-        }
-        .img-container:hover { transform: scale(1.05) rotate(3deg); box-shadow: 0 0 20px var(--primary); }
-        .img-container img { width: 100%; height: 100%; object-fit: cover; }
-
-        .sidebar h1 { font-size: 1.5rem; margin: 10px 0; color: white; }
-        .sidebar .subtitle { color: var(--primary); font-weight: 700; font-size: 0.85rem; margin-bottom: 25px; letter-spacing: 1px; }
-
-        .info-box {
-            width: 100%; background: rgba(255, 255, 255, 0.03); border: 1px solid var(--border-color);
-            border-radius: 12px; padding: 12px; margin-bottom: 10px; display: flex; align-items: center; gap: 12px; 
-            font-size: 0.8rem; transition: all 0.3s ease; cursor: pointer; text-decoration: none; color: white;
-        }
-        .info-box:hover { background: rgba(139, 92, 246, 0.1); border-color: var(--primary); transform: translateX(8px); }
-        .info-box i { color: var(--primary); }
-
-        .social-link {
-            color: var(--text-gray); transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); 
-            display: inline-block; font-size: 1.6rem;
-        }
-        .social-link:hover { color: var(--primary); transform: translateY(-5px) scale(1.3); }
-
-        /* --- Main Content Section --- */
-        .main-content { margin-left: 350px; flex: 1; padding: 50px; box-sizing: border-box; }
-
-        .section-card {
-            background: var(--card-bg); border: 1px solid var(--border-color);
-            border-radius: 25px; padding: 35px; margin-bottom: 30px; transition: 0.4s;
-        }
-        .section-card:hover { border-color: rgba(139, 92, 246, 0.4); }
-        .section-card h2 { color: var(--primary); margin-top: 0; font-size: 1.8rem; margin-bottom: 20px; display: flex; align-items: center; gap: 10px; }
-
-        /* تحسين نص الـ About */
-        .about-text { line-height: 1.8; color: var(--text-gray); font-size: 1.05rem; }
-        .highlight { color: var(--text-white); font-weight: 600; border-bottom: 1px solid var(--primary); }
-
-        /* Projects Grid */
-        .projects-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
-        .project-item {
-            background: #030712; padding: 25px; border-radius: 20px; border: 1px solid var(--border-color);
-            transition: 0.3s;
-        }
-        .project-item:hover { border-color: var(--primary); transform: translateY(-5px); }
-        .project-item i { font-size: 2rem; margin-bottom: 15px; display: block; }
-
-        /* Skills Tags */
-        .skill-tag {
-            background: #1f2937; padding: 10px 18px; border-radius: 10px; margin: 5px; 
-            display: inline-block; font-size: 0.85rem; border: 1px solid var(--border-color);
-            transition: 0.3s;
-        }
-        .skill-tag:hover { background: var(--primary); transform: scale(1.1); }
-
-        /* Contact Form */
-        input, textarea { width: 100%; background: #030712; border: 1px solid var(--border-color); padding: 15px; border-radius: 12px; color: white; margin-bottom: 15px; transition: 0.3s; font-family: inherit; }
-        input:focus { border-color: var(--primary); outline: none; }
-        .send-btn { background: var(--primary); color: white; border: none; padding: 16px 35px; border-radius: 12px; font-weight: 700; cursor: pointer; transition: 0.4s; width: 100%; }
-        .send-btn:hover { background: var(--primary-light); transform: translateY(-2px); box-shadow: 0 5px 15px rgba(139, 92, 246, 0.3); }
-
-        @media (max-width: 1000px) { body { flex-direction: column; } .sidebar { width: 100%; height: auto; position: relative; } .main-content { margin-left: 0; padding: 20px; } .projects-grid { grid-template-columns: 1fr; } }
-    
+:root{
+  --bg:#08060f;
+  --surface:#0f0c19;
+  --surface-2:#151121;
+  --line:rgba(255,255,255,.08);
+  --line-strong:rgba(255,255,255,.14);
+  --text:#f5f3fb;
+  --muted:#a29cb8;
+  --purple:#8b5cf6;
+  --purple-soft:#b9a4ff;
+  --radius:18px;
+  --radius-sm:12px;
+}
+*{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{font-family:'Inter','Segoe UI',Tahoma,sans-serif}
+body{
+  margin:0;background:var(--bg);color:var(--text);
+  font-family:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;
+  font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+body[data-lang="ar"]{font-family:'IBM Plex Sans Arabic','Inter',system-ui,sans-serif}
+img{max-width:100%}
+a{color:inherit}
+
+/* language switching */
 body[data-lang="en"] .ar{display:none!important}
 body[data-lang="ar"] .en{display:none!important}
-body[data-lang="ar"] .main-content{direction:rtl;text-align:right}
-body[data-lang="ar"] .section-card h2{flex-direction:row}
-.lang-toggle{background:#1f2937;color:#fff;border:1px solid var(--border-color);border-radius:10px;padding:8px 16px;cursor:pointer;font-weight:700;margin-bottom:18px;font-family:inherit}
-.lang-toggle:hover{border-color:var(--primary)}
-.sidebar .subtitle{text-align:center;line-height:1.6}
-.nav-links{width:100%;margin-bottom:14px}
-.gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
-.gallery a{display:block;border-radius:14px;overflow:hidden;border:1px solid var(--border-color);aspect-ratio:4/3;background:#030712}
-.gallery img{width:100%;height:100%;object-fit:cover;display:block;transition:.4s}
-.gallery a:hover img{transform:scale(1.05)}
-.project-item img{width:100%;height:auto;border-radius:12px;border:1px solid var(--border-color);margin-bottom:14px;display:block}
-.project-item h4{margin:0 0 8px;font-size:1.1rem}
-.project-item p{color:var(--text-gray);line-height:1.7;margin:0 0 10px;font-size:.95rem}
-.project-item a.btn i{display:inline;font-size:.8rem;margin:0 4px}.project-item a.btn{display:inline-block;color:var(--primary-light);text-decoration:none;font-weight:600;font-size:.9rem;margin-inline-end:14px}
-.project-item a.btn:hover{text-decoration:underline}
-.note{color:var(--text-gray);font-size:.85rem}
-.plain-list{color:var(--text-gray);line-height:1.9;padding-inline-start:20px;margin:0}
-.plain-list strong{color:#fff}
-.main-content{max-width:1200px}
-@media (max-width:1000px){.gallery{grid-template-columns:repeat(2,1fr)}.main-content{padding:16px;width:100%}.section-card{padding:22px}.sidebar{padding:28px 20px}}
-@media (max-width:520px){.gallery{grid-template-columns:1fr}div[style*="display: flex; gap: 15px"]{flex-direction:column;gap:0!important}}
-body{overflow-x:hidden}
-.sidebar{z-index:2}
+body[data-lang="ar"] main{direction:rtl;text-align:right}
+body[data-lang="ar"] .sidebar{direction:rtl;text-align:right}
+
+.shell{display:grid;grid-template-columns:308px minmax(0,1fr);min-height:100vh}
+
+/* ---------- sidebar ---------- */
+.sidebar{
+  position:sticky;top:0;height:100vh;overflow-y:auto;
+  padding:34px 26px 28px;
+  background:linear-gradient(180deg,#0d0a17 0%,#08060f 100%);
+  border-right:1px solid var(--line);
+  display:flex;flex-direction:column;gap:20px;
+}
+.lang-toggle{
+  align-self:flex-end;background:transparent;color:var(--muted);
+  border:1px solid var(--line-strong);border-radius:999px;
+  padding:6px 14px;font:inherit;font-size:.78rem;font-weight:500;
+  letter-spacing:.02em;cursor:pointer;transition:.2s;
+}
+.lang-toggle:hover{color:var(--text);border-color:var(--purple)}
+.avatar{
+  width:124px;height:124px;border-radius:28px;overflow:hidden;align-self:center;
+  border:1px solid var(--line-strong);background:var(--surface-2);
+  box-shadow:0 0 0 4px rgba(139,92,246,.10);
+}
+.avatar img{width:100%;height:100%;object-fit:cover;display:block}
+.name{margin:0;font-size:1.32rem;font-weight:600;letter-spacing:-.01em;text-align:center}
+.lanes{
+  margin:0;text-align:center;color:var(--purple-soft);
+  font-size:.68rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;line-height:1.9;
+}
+body[data-lang="ar"] .lanes{letter-spacing:0;text-transform:none;font-size:.8rem}
+.divider{height:1px;background:var(--line);margin:2px 0}
+.contact{display:flex;flex-direction:column;gap:2px}
+.contact a,.contact span{
+  display:flex;align-items:center;gap:10px;
+  padding:9px 0;font-size:.83rem;color:var(--muted);text-decoration:none;
+  transition:color .2s;
+}
+.contact a:hover{color:var(--text)}
+.contact i{color:var(--purple);width:16px;font-size:.8rem;text-align:center}
+.nav{display:flex;flex-direction:column;gap:1px}
+.nav a{
+  display:flex;align-items:center;gap:10px;
+  padding:8px 0;font-size:.83rem;color:var(--muted);text-decoration:none;
+  transition:color .2s,padding .2s;
+}
+.nav a:hover{color:var(--text)}
+.nav a::before{content:"";width:14px;height:1px;background:var(--line-strong);transition:.2s}
+.nav a:hover::before{width:22px;background:var(--purple)}
+.social{display:flex;gap:16px;margin-top:auto;padding-top:8px}
+.social a{color:var(--muted);font-size:1.05rem;transition:.2s}
+.social a:hover{color:var(--purple-soft);transform:translateY(-2px)}
+
+/* ---------- main ---------- */
+main{padding:72px clamp(22px,5vw,80px) 80px;width:100%;max-width:1080px}
+
+.hero{padding-bottom:56px;border-bottom:1px solid var(--line);margin-bottom:56px}
+.kicker{
+  display:block;margin:0 0 16px;color:var(--purple-soft);
+  font-size:.7rem;font-weight:600;letter-spacing:.18em;text-transform:uppercase;
+}
+body[data-lang="ar"] .kicker{letter-spacing:0;text-transform:none;font-size:.82rem}
+.hero h1{
+  margin:0 0 22px;font-size:clamp(1.9rem,3.4vw,2.9rem);line-height:1.15;
+  font-weight:600;letter-spacing:-.02em;max-width:24ch;
+}
+body[data-lang="ar"] .hero h1{letter-spacing:0;line-height:1.35;max-width:28ch}
+.lead{margin:0;color:var(--muted);font-size:1.03rem;line-height:1.75;max-width:64ch}
+.pillars{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+.pillars span{
+  border:1px solid var(--line-strong);border-radius:999px;
+  padding:7px 15px;font-size:.78rem;color:var(--text);background:rgba(139,92,246,.06);
+}
+
+section{margin-bottom:64px}
+.section-head{margin-bottom:28px}
+.section-head h2{
+  margin:0;font-size:1.5rem;font-weight:600;letter-spacing:-.01em;
+}
+.section-head p{margin:10px 0 0;color:var(--muted);font-size:.95rem;max-width:66ch}
+
+/* ---------- project cards ---------- */
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+.card{
+  display:flex;flex-direction:column;overflow:hidden;
+  background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+  transition:border-color .25s ease,transform .25s ease;
+}
+.card:hover{border-color:rgba(139,92,246,.45);transform:translateY(-3px)}
+.card figure{margin:0;background:#0b0813;border-bottom:1px solid var(--line)}
+.card figure img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top center}
+.card figcaption{
+  padding:8px 16px;font-size:.7rem;color:var(--muted);
+  border-top:1px solid var(--line);background:rgba(255,255,255,.02);
+}
+.card-body{padding:22px;display:flex;flex-direction:column;gap:11px;flex:1}
+.eyebrow{
+  color:var(--purple-soft);font-size:.66rem;font-weight:600;
+  letter-spacing:.16em;text-transform:uppercase;
+}
+body[data-lang="ar"] .eyebrow{letter-spacing:0;text-transform:none;font-size:.78rem}
+.card h3{margin:0;font-size:1.08rem;font-weight:600;letter-spacing:-.01em;line-height:1.35}
+.card p{margin:0;color:var(--muted);font-size:.92rem;line-height:1.68}
+.tags{display:flex;flex-wrap:wrap;gap:7px;margin:2px 0 0;padding:0;list-style:none}
+.tags li{
+  border:1px solid var(--line);border-radius:999px;padding:4px 11px;
+  font-size:.7rem;color:var(--muted);direction:ltr;unicode-bidi:isolate;
+}
+.card-link{
+  margin-top:auto;padding-top:6px;color:var(--purple-soft);
+  font-size:.86rem;font-weight:600;text-decoration:none;
+  display:inline-flex;align-items:center;gap:7px;
+}
+.card-link:hover{text-decoration:underline}
+.card-link i{font-size:.72rem}
+
+/* ---------- landscape gallery ---------- */
+.gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.gallery a{
+  display:block;border-radius:var(--radius-sm);overflow:hidden;
+  border:1px solid var(--line);background:#0b0813;aspect-ratio:4/3;
+}
+.gallery img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .45s ease}
+.gallery a:hover img{transform:scale(1.04)}
+.gallery a:first-child{grid-column:span 2;grid-row:span 2;aspect-ratio:auto}
+
+/* ---------- footer ---------- */
+.elsewhere{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-bottom:20px}
+.elsewhere a{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  padding:16px 18px;border:1px solid var(--line);border-radius:var(--radius-sm);
+  background:var(--surface);text-decoration:none;font-size:.92rem;transition:.2s;
+}
+.elsewhere a:hover{border-color:rgba(139,92,246,.45)}
+.elsewhere i{color:var(--purple);font-size:.85rem}
+.education{margin:18px 0 0;color:var(--muted);font-size:.86rem}
+
+.contact-block{
+  border:1px solid var(--line);border-radius:var(--radius);
+  background:linear-gradient(140deg,rgba(139,92,246,.10),var(--surface) 55%);
+  padding:clamp(26px,4vw,40px);
+}
+.contact-block h2{margin:0 0 10px;font-size:1.4rem;font-weight:600}
+.contact-block p{margin:0;color:var(--muted);font-size:.95rem}
+.contact-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+.btn{
+  display:inline-flex;align-items:center;gap:9px;
+  padding:13px 24px;border-radius:999px;font-size:.9rem;font-weight:600;
+  text-decoration:none;transition:.2s;border:1px solid transparent;
+}
+.btn-primary{background:var(--purple);color:#fff}
+.btn-primary:hover{background:#7c4ef3}
+.btn-ghost{border-color:var(--line-strong);color:var(--text)}
+.btn-ghost:hover{border-color:var(--purple);color:var(--purple-soft)}
+.contact-details{margin:22px 0 0;color:var(--muted);font-size:.86rem;display:flex;flex-wrap:wrap;gap:8px 22px}
+.contact-details a{text-decoration:none;color:var(--muted)}
+.contact-details a:hover{color:var(--text)}
+
+.site-footer{
+  margin-top:56px;padding-top:24px;border-top:1px solid var(--line);
+  color:var(--muted);font-size:.78rem;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
+}
+
+/* ---------- responsive ---------- */
+@media (max-width:1000px){
+  .shell{grid-template-columns:1fr}
+  .sidebar{
+    position:relative;height:auto;border-right:0;border-bottom:1px solid var(--line);
+    padding:26px 20px;gap:16px;align-items:center;text-align:center;
+  }
+  body[data-lang="ar"] .sidebar{text-align:center}
+  .lang-toggle{align-self:center}
+  .contact{width:100%;max-width:360px}
+  .contact a,.contact span{justify-content:center}
+  .nav{flex-direction:row;flex-wrap:wrap;justify-content:center;gap:6px 18px}
+  .nav a::before{display:none}
+  .social{margin-top:4px}
+  main{padding:44px 20px 64px}
+  .grid{grid-template-columns:1fr}
+}
+@media (max-width:640px){
+  .gallery{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .gallery a:first-child{grid-column:span 2;grid-row:auto;aspect-ratio:4/3}
+  .elsewhere{grid-template-columns:1fr}
+  .hero{padding-bottom:40px;margin-bottom:44px}
+  section{margin-bottom:48px}
+}
 </style>
 </head>
 <body data-lang="en">
-<aside class="sidebar">
- <button class="lang-toggle" id="langBtn" type="button">العربية</button>
- <div class="img-container"><img src="hala.jpeg" alt="Hala Eldefrawy"></div>
- <h1>Hala Eldefrawy</h1>
- <div class="subtitle">LANDSCAPE DESIGN · WEB DEVELOPMENT &amp; DESIGN · SYSTEMS · MOBILE APPS</div>
- <a href="tel:+201012721104" class="info-box"><i class="fas fa-phone"></i> +20 101 272 1104</a>
- <a href="mailto:halhaldfrawy0@gmail.com" class="info-box"><i class="fas fa-envelope"></i> halhaldfrawy0@gmail.com</a>
- <div class="info-box"><i class="fas fa-map-marker-alt"></i> <span class="en">Beheira, Egypt</span><span class="ar">البحيرة، مصر</span></div>
- <a href="#landscape" class="info-box"><i class="fas fa-leaf"></i> <span class="en">Landscape</span><span class="ar">اللاندسكيب</span></a>
- <a href="#projects" class="info-box"><i class="fas fa-laptop-code"></i> <span class="en">Projects</span><span class="ar">المشاريع</span></a>
- <a href="#contact" class="info-box"><i class="fas fa-paper-plane"></i> <span class="en">Contact</span><span class="ar">تواصل</span></a>
- <div style="margin-top:24px;display:flex;gap:25px;flex-wrap:wrap;justify-content:center">
-  <a href="https://www.linkedin.com/in/halaeldefrawy2005" target="_blank" rel="noopener" class="social-link" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
-  <a href="https://github.com/halhaldfrawy0-cloud" target="_blank" rel="noopener" class="social-link" aria-label="GitHub"><i class="fab fa-github"></i></a>
- </div>
-</aside>
-<main class="main-content">
- <section class="section-card">
-  <h2><i class="fas fa-user"></i> <span class="en">About</span><span class="ar">نبذة</span></h2>
-  <div class="about-text">
-   <span class="en">I design gardens and outdoor spaces, and I build websites, dashboards and mobile apps. This page shows work from both sides: landscape visuals, live websites, a working systems prototype and client documents.</span><span class="ar">بصمم الحدائق والمساحات الخارجية، وبعمل مواقع وداشبورد وتطبيقات موبايل. الصفحة دي فيها شغلي من الجهتين: تصاميم لاندسكيب، مواقع شغالة، نموذج نظام شغال، ومستندات لعملاء.</span>
-  </div>
-  <div style="margin-top:22px">
-   <div class="skill-tag">Landscape design</div><div class="skill-tag">Web development &amp; design</div><div class="skill-tag">Systems</div><div class="skill-tag">Mobile apps</div>
-  </div>
-  <div style="margin-top:12px">
-   <div class="skill-tag">Flutter / Dart</div><div class="skill-tag">HTML / CSS / JavaScript</div><div class="skill-tag">Java</div><div class="skill-tag">Python</div><div class="skill-tag">C++</div><div class="skill-tag">SQL</div><div class="skill-tag">Arduino</div>
-  </div>
- </section>
+<div class="shell">
 
- <section class="section-card" id="landscape">
-  <h2><i class="fas fa-leaf"></i> <span class="en">Landscape design</span><span class="ar">تصميم لاندسكيب</span></h2>
-  <p class="about-text" style="margin-top:0"><span class="en">Design visuals for villa courtyards, garden paths, planting beds and a pool lawn: layout, planting and lighting. Tap an image to open it full size.</span><span class="ar">تصورات تصميم لساحات الفلل وممرات الحدائق وأحواض الزراعة ولون حمام السباحة: التوزيع والنباتات والإضاءة. اضغطي على الصورة لفتحها بالحجم الكامل.</span></p>
-  <div class="gallery"><a href="assets/landscape/1-garden-path-palm.jpg" target="_blank" rel="noopener"><img src="assets/landscape/1-garden-path-palm.jpg" alt="Landscape design visual" loading="lazy"></a><a href="assets/landscape/3-olive-courtyard-gravel.jpg" target="_blank" rel="noopener"><img src="assets/landscape/3-olive-courtyard-gravel.jpg" alt="Landscape design visual" loading="lazy"></a><a href="assets/landscape/4-olive-courtyard-round.jpg" target="_blank" rel="noopener"><img src="assets/landscape/4-olive-courtyard-round.jpg" alt="Landscape design visual" loading="lazy"></a><a href="assets/landscape/7-stepping-stone-lawn.jpg" target="_blank" rel="noopener"><img src="assets/landscape/7-stepping-stone-lawn.jpg" alt="Landscape design visual" loading="lazy"></a><a href="assets/landscape/2-lawn-planting-border.jpg" target="_blank" rel="noopener"><img src="assets/landscape/2-lawn-planting-border.jpg" alt="Landscape design visual" loading="lazy"></a><a href="assets/landscape/6-slim-planter-bed.jpg" target="_blank" rel="noopener"><img src="assets/landscape/6-slim-planter-bed.jpg" alt="Landscape design visual" loading="lazy"></a><a href="assets/landscape/5-pool-lawn-sunset.jpg" target="_blank" rel="noopener"><img src="assets/landscape/5-pool-lawn-sunset.jpg" alt="Landscape design visual" loading="lazy"></a></div>
- </section>
+  <aside class="sidebar">
+    <button class="lang-toggle" id="langBtn" type="button">العربية</button>
+    <div class="avatar"><img src="hala.jpeg" alt="Hala Eldefrawy"></div>
+    <h1 class="name"><span class="en">Hala Eldefrawy</span><span class="ar">هاله الدفراوي</span></h1>
+    <p class="lanes">
+      <span class="en">Landscape design · Web development &amp; design · Systems · Mobile apps</span>
+      <span class="ar">تصميم لاندسكيب · تطوير وتصميم المواقع · الأنظمة · تطبيقات الموبايل</span>
+    </p>
+    <div class="divider"></div>
+    <div class="contact">
+      <a href="mailto:halhaldfrawy0@gmail.com"><i class="fas fa-envelope"></i> halhaldfrawy0@gmail.com</a>
+      <a href="tel:+201012721104"><i class="fas fa-phone"></i> +20 101 272 1104</a>
+      <span><i class="fas fa-location-dot"></i> <span class="en">Beheira, Egypt</span><span class="ar">البحيرة، مصر</span></span>
+    </div>
+    <div class="divider"></div>
+    <nav class="nav">
+      <a href="#work"><span class="en">Work</span><span class="ar">الأعمال</span></a>
+      <a href="#landscape"><span class="en">Landscape</span><span class="ar">اللاندسكيب</span></a>
+      <a href="#design"><span class="en">Design</span><span class="ar">التصميم</span></a>
+      <a href="#contact"><span class="en">Contact</span><span class="ar">التواصل</span></a>
+    </nav>
+    <div class="social">
+      <a href="https://www.linkedin.com/in/halaeldefrawy2005" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
+      <a href="https://github.com/halhaldfrawy0-cloud" target="_blank" rel="noopener" aria-label="GitHub"><i class="fab fa-github"></i></a>
+    </div>
+  </aside>
 
- <section class="section-card" id="projects">
-  <h2><i class="fas fa-project-diagram"></i> <span class="en">Projects</span><span class="ar">المشاريع</span></h2>
-  <div class="projects-grid">
+  <main>
 
-   <div class="project-item">
-    <img src="assets/projects/10-elsaleh-export.jpg" alt="Elsaleh Export website" loading="lazy">
-    <h4>Elsaleh Export</h4>
-    <p><span class="en">Website for an Egyptian fresh produce exporter: products, services, certificates and contact. Built with Next.js and TypeScript.</span><span class="ar">موقع لشركة تصدير منتجات زراعية مصرية: المنتجات والخدمات والشهادات والتواصل. مبني بـ Next.js و TypeScript.</span></p>
-    <a class="btn" href="https://elsalehexport.vercel.app/" target="_blank" rel="noopener"><span class="en">Open live site</span><span class="ar">افتحي الموقع</span> <i class="fas fa-arrow-up-right-from-square"></i></a>
-   </div>
+    <header class="hero">
+      <span class="kicker"><span class="en">Portfolio</span><span class="ar">أعمالي</span></span>
+      <h1>
+        <span class="en">I design landscapes, build websites, and shape the systems behind them.</span>
+        <span class="ar">أصمّم الحدائق والمساحات الخارجية، وأبني المواقع، وأطوّر الأنظمة التي تقف خلفها.</span>
+      </h1>
+      <p class="lead">
+        <span class="en">My work runs across four areas: landscape design, web development and design, systems, and mobile apps. This page collects the projects, the design work and the documents behind them.</span>
+        <span class="ar">عملي يمتد على أربعة مجالات: تصميم اللاندسكيب، وتطوير المواقع وتصميمها، والأنظمة، وتطبيقات الموبايل. تجمع هذه الصفحة المشاريع والأعمال التصميمية والمستندات الخاصة بها.</span>
+      </p>
+      <div class="pillars">
+        <span><span class="en">Landscape design</span><span class="ar">تصميم لاندسكيب</span></span>
+        <span><span class="en">Web development &amp; design</span><span class="ar">تطوير وتصميم المواقع</span></span>
+        <span><span class="en">Systems</span><span class="ar">الأنظمة</span></span>
+        <span><span class="en">Mobile apps</span><span class="ar">تطبيقات الموبايل</span></span>
+      </div>
+    </header>
 
-   <div class="project-item">
-    <img src="assets/projects/8-ap-dashboard.jpg" alt="Access point dashboard prototype" loading="lazy">
-    <h4><span class="en">Access Point Dashboard</span><span class="ar">داشبورد الـ Access Points</span></h4>
-    <p><span class="en">A working prototype that shows every access point in the lecture halls on one screen: connected devices per access point and per hall, with a hall filter. The screenshot runs on sample data. A live mode for a Cisco controller is built but not tested on real hardware. The team plan document is in Arabic.</span><span class="ar">نموذج شغال بيعرض كل الـ Access Points في المدرجات في شاشة واحدة: عدد الأجهزة المتصلة لكل نقطة وكل مدرج، مع فلتر للمدرج. اللقطة بتشتغل ببيانات تجريبية. فيه وضع تشغيل مباشر مع كنترولر Cisco لكنه لسه ما اتجربش على أجهزة حقيقية. وخطة الفريق مكتوبة بالعربي.</span></p>
-   </div>
+    <section id="work">
+      <div class="section-head">
+        <span class="kicker"><span class="en">Selected work</span><span class="ar">أعمال مختارة</span></span>
+        <h2><span class="en">Projects</span><span class="ar">المشاريع</span></h2>
+      </div>
 
-   <div class="project-item">
-    <img src="assets/projects/11-training-deck.jpg" alt="Garden and landscape maintenance training deck" loading="lazy">
-    <h4><span class="en">Training kit for a client</span><span class="ar">حقيبة تدريبية لعميل</span></h4>
-    <p><span class="en">Slide deck for a garden and landscape maintenance training course (Course 1, Day 1: basics, site and soil assessment). 150 pages, in Arabic.</span><span class="ar">عرض تقديمي لدورة تدريبية في صيانة الحدائق واللاندسكيب (الكورس الأول، اليوم الأول: الأساسيات وتقييم الموقع والتربة). 150 صفحة بالعربي.</span></p>
-   </div>
+      <div class="grid">
 
-   <div class="project-item">
-    <img src="assets/projects/9-cv-sample.jpg" alt="CV layout sample" loading="lazy">
-    <h4><span class="en">CV and company profile design</span><span class="ar">تصميم السي في وبروفايل الشركات</span></h4>
-    <p><span class="en">CV and company profile layout design. Sample: part of a CV layout I designed.</span><span class="ar">تصميم سي في وبروفايلات شركات. النموذج: جزء من تصميم سي في عملته.</span></p>
-   </div>
+        <article class="card">
+          <figure><img src="assets/projects/10-elsaleh-export.jpg" alt="Elsaleh Export website home page" loading="lazy"></figure>
+          <div class="card-body">
+            <span class="eyebrow"><span class="en">Web · Client</span><span class="ar">ويب · عميل</span></span>
+            <h3>Elsaleh Export</h3>
+            <p>
+              <span class="en">Website for an Egyptian fresh produce exporter: products, services, certifications and contact. Built with Next.js and TypeScript.</span>
+              <span class="ar">موقع لشركة مصرية لتصدير المنتجات الزراعية: المنتجات والخدمات والشهادات والتواصل. مبني بـ Next.js وTypeScript.</span>
+            </p>
+            <ul class="tags"><li>Next.js</li><li>TypeScript</li><li>Responsive</li></ul>
+            <a class="card-link" href="https://elsalehexport.vercel.app/" target="_blank" rel="noopener"><span class="en">Open live site</span><span class="ar">زيارة الموقع</span> <i class="fas fa-arrow-up-right-from-square"></i></a>
+          </div>
+        </article>
 
-   <div class="project-item">
-    <h4>Hayah</h4>
-    <p><span class="en">Team project. Emergency Feed screen and push notification service for the app. My pull request is open and not merged yet.</span><span class="ar">مشروع فريق. شاشة الطوارئ (Emergency Feed) وخدمة الإشعارات للتطبيق. الـ pull request بتاعي مفتوح ولسه ما اتدمجش.</span></p>
-    <a class="btn" href="https://github.com/Hayah-Project-Team/hayah_project/pull/1" target="_blank" rel="noopener"><span class="en">View pull request</span><span class="ar">شوفي الـ pull request</span> <i class="fas fa-arrow-up-right-from-square"></i></a>
-   </div>
+        <article class="card">
+          <figure><img src="assets/projects/8-ap-dashboard.jpg" alt="Access Point Dashboard running on sample data" loading="lazy"></figure>
+          <div class="card-body">
+            <span class="eyebrow"><span class="en">Systems · Networking</span><span class="ar">أنظمة · شبكات</span></span>
+            <h3><span class="en">Access Point Dashboard</span><span class="ar">لوحة نقاط الوصول</span></h3>
+            <p>
+              <span class="en">A working prototype that shows every access point in the lecture halls on one screen: connected devices per access point and per hall, with a hall filter. The screenshot runs on sample data. A live mode for a Cisco controller is built but not tested on real hardware. The team plan document is in Arabic.</span>
+              <span class="ar">نموذج عامل يعرض كل نقاط الوصول في المدرجات على شاشة واحدة: الأجهزة المتصلة لكل نقطة ولكل مدرج، مع تصفية حسب المدرج. الصورة تعمل ببيانات تجريبية، ووضع التشغيل المباشر مع متحكم Cisco مبني لكنه لم يُختبر على أجهزة حقيقية. خطة الفريق مكتوبة بالعربية.</span>
+            </p>
+            <ul class="tags"><li>Dashboard</li><li>Networking</li><li>Prototype</li></ul>
+          </div>
+        </article>
 
-   <div class="project-item">
-    <h4><span class="en">Other projects</span><span class="ar">مشاريع تانية</span></h4>
-    <ul class="plain-list">
-     <li><strong>Smart Electric Vehicle System</strong>: <span class="en">prototype with sensing and alarm systems. 1st place, University Innovation Competition.</span><span class="ar">نموذج مركبة كهربائية بحساسات وإنذارات. المركز الأول في مسابقة الابتكار بالجامعة.</span></li>
-     <li><strong>University Electronic Portal</strong>: <span class="en">web portal for university services.</span><span class="ar">بوابة إلكترونية لخدمات الجامعة.</span></li>
-     <li><strong>Arduino computer architecture simulation</strong>: <span class="en">hardware simulation of CPU tasks and logic operations.</span><span class="ar">محاكاة هاردوير لعمليات المعالج والعمليات المنطقية.</span></li>
-    </ul>
-   </div>
+        <article class="card">
+          <figure><img src="2-ams-card.jpg" alt="Assistant Management System, teaching assistants page"></figure>
+          <div class="card-body">
+            <span class="eyebrow"><span class="en">Systems · Interface design</span><span class="ar">أنظمة · تصميم واجهات</span></span>
+            <h3><span class="en">Assistant Management System</span><span class="ar">نظام إدارة المعيدين</span></h3>
+            <p>
+              <span class="en">Management system for the teaching assistants of the IT programme at Borg Al-Arab Technological University: dashboard, assistant records, courses, sections and reports, with the interface designed page by page.</span>
+              <span class="ar">نظام إدارة لمعيدي برنامج تكنولوجيا المعلومات في جامعة برج العرب التكنولوجية: لوحة تحكم، وبيانات المعيدين، والمواد، والسكاشن، والتقارير، مع تصميم الواجهات صفحة بصفحة.</span>
+            </p>
+            <ul class="tags"><li>Management system</li><li>UI/UX</li><li>Dashboard</li></ul>
+            <a class="card-link" href="https://mostaql.com/portfolio/3507373-assistant-management-system" target="_blank" rel="noopener"><span class="en">See the full screens</span><span class="ar">شاهد الشاشات كاملة</span> <i class="fas fa-arrow-up-right-from-square"></i></a>
+          </div>
+        </article>
 
-  </div>
- </section>
+        <article class="card">
+          <figure>
+            <img src="3-ev-1200.jpg" alt="Illustration of an electric car">
+            <figcaption><span class="en">Illustration of the concept, not a photo of the prototype.</span><span class="ar">رسم توضيحي للفكرة، وليس صورة للنموذج.</span></figcaption>
+          </figure>
+          <div class="card-body">
+            <span class="eyebrow"><span class="en">Embedded · Award</span><span class="ar">أنظمة مدمجة · جائزة</span></span>
+            <h3><span class="en">Smart Electric Vehicle System</span><span class="ar">نظام المركبة الكهربائية الذكية</span></h3>
+            <p>
+              <span class="en">Prototype electric vehicle built with sensing technology and alarm systems. It took 1st place at the University Innovation Competition for technical execution.</span>
+              <span class="ar">نموذج مركبة كهربائية مزوّد بأنظمة استشعار وإنذار، وحصل على المركز الأول في مسابقة الابتكار بالجامعة عن التنفيذ التقني.</span>
+            </p>
+            <ul class="tags"><li>Embedded</li><li>Sensors</li><li>1st place</li></ul>
+          </div>
+        </article>
 
- <section class="section-card">
-  <h2><i class="fas fa-briefcase"></i> <span class="en">Find my work elsewhere</span><span class="ar">شغلي على المنصات</span></h2>
-  <p class="about-text" style="margin-top:0"><span class="en">More samples and client work on my freelance profiles.</span><span class="ar">نماذج وأعمال أكتر على بروفايلاتي على منصات العمل الحر.</span></p>
-  <div class="projects-grid">
-   <a class="info-box" style="margin:0" href="https://mostaql.com/u/H_y2005" target="_blank" rel="noopener"><i class="fas fa-link"></i> Mostaql</a>
-   <a class="info-box" style="margin:0" href="https://nafezly.com/u/HalaEldefrawy/portfolio" target="_blank" rel="noopener"><i class="fas fa-link"></i> Nafezly</a>
-  </div>
-  <p class="note" style="margin-top:18px"><span class="en">Education: B.Tech in Software Engineering, Borg Al-Arab Technological University.</span><span class="ar">التعليم: بكالوريوس تكنولوجيا هندسة البرمجيات، جامعة برج العرب التكنولوجية.</span></p>
- </section>
+        <article class="card">
+          <figure>
+            <img src="4-med-1200.jpg" alt="Illustration of a home health measuring device">
+            <figcaption><span class="en">Illustration of the concept, not a photo of the device.</span><span class="ar">رسم توضيحي للفكرة، وليس صورة للجهاز.</span></figcaption>
+          </figure>
+          <div class="card-body">
+            <span class="eyebrow"><span class="en">Health tech · Device</span><span class="ar">تقنية صحية · جهاز</span></span>
+            <h3><span class="en">Medical Healthy</span><span class="ar">ميديكال هيلثي</span></h3>
+            <p>
+              <span class="en">A health device that measures blood pressure, blood sugar, blood readings and other body measurements.</span>
+              <span class="ar">جهاز صحي يقيس ضغط الدم والسكر والدم وباقي قراءات الجسم.</span>
+            </p>
+            <ul class="tags"><li>Health device</li><li>Measurements</li></ul>
+          </div>
+        </article>
 
- <section class="section-card" id="contact">
-  <h2><i class="fas fa-paper-plane"></i> <span class="en">Let's connect</span><span class="ar">تواصل معايا</span></h2>
-  <p class="about-text" style="margin-top:0">halhaldfrawy0@gmail.com · +20 101 272 1104</p>
-  <div style="display:flex;flex-wrap:wrap;gap:14px;margin-top:20px">
-   <a class="send-btn" style="display:inline-block;width:auto;text-align:center;text-decoration:none;padding:16px 30px" href="mailto:halhaldfrawy0@gmail.com?subject=Portfolio%20enquiry"><i class="fas fa-envelope"></i> <span class="en">Email me</span><span class="ar">ابعتلي إيميل</span></a>
-   <a class="send-btn" style="display:inline-block;width:auto;text-align:center;text-decoration:none;padding:16px 30px" href="tel:+201012721104"><i class="fas fa-phone"></i> <span class="en">Call me</span><span class="ar">كلمني</span></a>
-  </div>
-  <p class="note" style="margin-top:16px"><span class="en">Email or phone, whichever is easier. I reply to both.</span><span class="ar">إيميل أو تليفون، اللي يريحك. برد على الاتنين.</span></p>
- </section>
-</main>
+        <article class="card">
+          <div class="card-body">
+            <span class="eyebrow"><span class="en">Web · University</span><span class="ar">ويب · جامعة</span></span>
+            <h3><span class="en">University Electronic Portal</span><span class="ar">البوابة الإلكترونية للجامعة</span></h3>
+            <p>
+              <span class="en">A web portal for university services: academic management and digital communication between students and the administration, with secure access to data.</span>
+              <span class="ar">بوابة إلكترونية لخدمات الجامعة: إدارة أكاديمية وتواصل رقمي بين الطلاب والإدارة، مع وصول آمن للبيانات.</span>
+            </p>
+            <ul class="tags"><li>Web portal</li><li>Academic management</li></ul>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-body">
+            <span class="eyebrow"><span class="en">Embedded · Computer architecture</span><span class="ar">أنظمة مدمجة · معمارية الحاسوب</span></span>
+            <h3><span class="en">Computer Architecture Simulation</span><span class="ar">محاكاة معمارية الحاسوب</span></h3>
+            <p>
+              <span class="en">A hardware-based simulation of core computer architecture principles: firmware that simulates CPU processing tasks, logic operations and hardware-software interfacing.</span>
+              <span class="ar">محاكاة على مستوى العتاد لمبادئ معمارية الحاسوب: برنامج ثابت يحاكي مهام المعالج والعمليات المنطقية والربط بين العتاد والبرمجيات.</span>
+            </p>
+            <ul class="tags"><li>Arduino</li><li>Firmware</li></ul>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-body">
+            <span class="eyebrow"><span class="en">Mobile · Team project</span><span class="ar">موبايل · مشروع فريق</span></span>
+            <h3>Hayah</h3>
+            <p>
+              <span class="en">Team project. I built the Emergency Feed screen and the push notification service for the app. My pull request is open and not merged yet.</span>
+              <span class="ar">مشروع فريق. نفّذت شاشة الطوارئ (Emergency Feed) وخدمة الإشعارات في التطبيق. طلب الدمج (pull request) الخاص بي مفتوح ولم يُدمج بعد.</span>
+            </p>
+            <ul class="tags"><li>Flutter</li><li>Firebase</li><li>Push notifications</li></ul>
+            <a class="card-link" href="https://github.com/Hayah-Project-Team/hayah_project/pull/1" target="_blank" rel="noopener"><span class="en">View pull request</span><span class="ar">عرض طلب الدمج</span> <i class="fas fa-arrow-up-right-from-square"></i></a>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <section id="landscape">
+      <div class="section-head">
+        <span class="kicker"><span class="en">Landscape design</span><span class="ar">تصميم لاندسكيب</span></span>
+        <h2><span class="en">Outdoor spaces</span><span class="ar">المساحات الخارجية</span></h2>
+        <p>
+          <span class="en">Design visuals for villa courtyards, garden paths, planting beds and a pool lawn: layout, planting and lighting. Select an image to open it full size.</span>
+          <span class="ar">تصورات تصميم لساحات الفلل وممرات الحدائق وأحواض الزراعة وحديقة المسبح: التوزيع والنباتات والإضاءة. اضغط على أي صورة لفتحها بالحجم الكامل.</span>
+        </p>
+      </div>
+      <div class="gallery">
+        <a href="assets/landscape/1-garden-path-palm.jpg" target="_blank" rel="noopener"><img src="assets/landscape/1-garden-path-palm.jpg" alt="Garden path with palm and lighting" loading="lazy"></a>
+        <a href="assets/landscape/3-olive-courtyard-gravel.jpg" target="_blank" rel="noopener"><img src="assets/landscape/3-olive-courtyard-gravel.jpg" alt="Olive courtyard with gravel and planting" loading="lazy"></a>
+        <a href="assets/landscape/4-olive-courtyard-round.jpg" target="_blank" rel="noopener"><img src="assets/landscape/4-olive-courtyard-round.jpg" alt="Courtyard with olive tree and circular planter" loading="lazy"></a>
+        <a href="assets/landscape/7-stepping-stone-lawn.jpg" target="_blank" rel="noopener"><img src="assets/landscape/7-stepping-stone-lawn.jpg" alt="Lawn with stepping stones" loading="lazy"></a>
+        <a href="assets/landscape/2-lawn-planting-border.jpg" target="_blank" rel="noopener"><img src="assets/landscape/2-lawn-planting-border.jpg" alt="Lawn with planted border" loading="lazy"></a>
+        <a href="assets/landscape/6-slim-planter-bed.jpg" target="_blank" rel="noopener"><img src="assets/landscape/6-slim-planter-bed.jpg" alt="Slim planter bed along a wall" loading="lazy"></a>
+        <a href="assets/landscape/5-pool-lawn-sunset.jpg" target="_blank" rel="noopener"><img src="assets/landscape/5-pool-lawn-sunset.jpg" alt="Pool and lawn at sunset" loading="lazy"></a>
+      </div>
+    </section>
+
+    <section id="design">
+      <div class="section-head">
+        <span class="kicker"><span class="en">Design and documents</span><span class="ar">التصميم والمستندات</span></span>
+        <h2><span class="en">Layout, decks and profiles</span><span class="ar">تخطيطات وعروض وبروفايلات</span></h2>
+      </div>
+      <div class="grid">
+
+        <article class="card">
+          <figure><img src="assets/projects/11-training-deck.jpg" alt="Garden and landscape maintenance training deck cover" loading="lazy"></figure>
+          <div class="card-body">
+            <span class="eyebrow"><span class="en">Training material · Client</span><span class="ar">مادة تدريبية · عميل</span></span>
+            <h3><span class="en">Training kit for a client</span><span class="ar">حقيبة تدريبية لعميل</span></h3>
+            <p>
+              <span class="en">Slide deck for a garden and landscape maintenance training course (Course 1, Day 1: basics, site and soil assessment). 150 pages, in Arabic.</span>
+              <span class="ar">عرض تقديمي لدورة تدريبية في صيانة الحدائق واللاندسكيب (الدورة الأولى، اليوم الأول: الأساسيات وتقييم الموقع والتربة). 150 صفحة بالعربية.</span>
+            </p>
+            <ul class="tags"><li>Slide design</li><li>Arabic</li><li>150 pages</li></ul>
+          </div>
+        </article>
+
+        <article class="card">
+          <figure><img src="assets/projects/9-cv-sample.jpg" alt="CV layout sample" loading="lazy"></figure>
+          <div class="card-body">
+            <span class="eyebrow"><span class="en">Editorial design</span><span class="ar">تصميم تحريري</span></span>
+            <h3><span class="en">CV and company profile design</span><span class="ar">تصميم السيرة الذاتية وبروفايل الشركات</span></h3>
+            <p>
+              <span class="en">CV and company profile layout design. The sample shows part of a CV layout I designed.</span>
+              <span class="ar">تصميم تخطيط السيرة الذاتية وبروفايل الشركات. النموذج يعرض جزءاً من تخطيط سيرة ذاتية من تصميمي.</span>
+            </p>
+            <ul class="tags"><li>Layout</li><li>Typography</li><li>PDF</li></ul>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <section>
+      <div class="section-head">
+        <span class="kicker"><span class="en">Elsewhere</span><span class="ar">على المنصات</span></span>
+        <h2><span class="en">More of my work</span><span class="ar">أعمال أخرى</span></h2>
+      </div>
+      <div class="elsewhere">
+        <a href="https://mostaql.com/u/H_y2005" target="_blank" rel="noopener"><span><span class="en">Mostaql</span><span class="ar">مستقل</span></span> <i class="fas fa-arrow-up-right-from-square"></i></a>
+        <a href="https://nafezly.com/u/HalaEldefrawy/portfolio" target="_blank" rel="noopener"><span><span class="en">Nafezly</span><span class="ar">نفذلي</span></span> <i class="fas fa-arrow-up-right-from-square"></i></a>
+      </div>
+      <p class="education">
+        <span class="en">Education: B.Tech in Software Engineering, Borg Al-Arab Technological University.</span>
+        <span class="ar">التعليم: بكالوريوس تكنولوجيا هندسة البرمجيات، جامعة برج العرب التكنولوجية.</span>
+      </p>
+    </section>
+
+    <section id="contact">
+      <div class="contact-block">
+        <span class="kicker"><span class="en">Contact</span><span class="ar">التواصل</span></span>
+        <h2><span class="en">Have a project in mind?</span><span class="ar">عندك مشروع؟</span></h2>
+        <p>
+          <span class="en">Tell me what you need, in Arabic or English. I answer email and phone.</span>
+          <span class="ar">احكِ لي ما تحتاجه، بالعربية أو الإنجليزية. أرد على الإيميل والتليفون.</span>
+        </p>
+        <div class="contact-actions">
+          <a class="btn btn-primary" href="mailto:halhaldfrawy0@gmail.com?subject=Portfolio%20enquiry"><i class="fas fa-envelope"></i> <span class="en">Email me</span><span class="ar">ابعت إيميل</span></a>
+          <a class="btn btn-ghost" href="tel:+201012721104"><i class="fas fa-phone"></i> <span class="en">Call me</span><span class="ar">اتصل بي</span></a>
+        </div>
+        <div class="contact-details">
+          <a href="mailto:halhaldfrawy0@gmail.com">halhaldfrawy0@gmail.com</a>
+          <a href="tel:+201012721104">+20 101 272 1104</a>
+        </div>
+      </div>
+    </section>
+
+    <footer class="site-footer">
+      <span><span class="en">Hala Eldefrawy · Landscape design, web development &amp; design, systems, mobile apps</span><span class="ar">هاله الدفراوي · تصميم لاندسكيب، تطوير وتصميم المواقع، الأنظمة، تطبيقات الموبايل</span></span>
+      <span>2026</span>
+    </footer>
+
+  </main>
+</div>
+
 <script>
 (function(){
- var b=document.body,btn=document.getElementById('langBtn');
- function set(l){b.setAttribute('data-lang',l);document.documentElement.lang=l;btn.textContent=l==='en'?'العربية':'English';try{localStorage.setItem('lang',l)}catch(e){}}
- var s='en';try{s=localStorage.getItem('lang')||'en'}catch(e){}
- set(s);btn.addEventListener('click',function(){set(b.getAttribute('data-lang')==='en'?'ar':'en')});
+  var body = document.body;
+  var btn = document.getElementById('langBtn');
+  function apply(lang){
+    body.setAttribute('data-lang', lang);
+    document.documentElement.lang = lang;
+    document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+    btn.textContent = lang === 'en' ? 'العربية' : 'English';
+    try { localStorage.setItem('lang', lang); } catch (e) {}
+  }
+  var saved = 'en';
+  try { saved = localStorage.getItem('lang') || 'en'; } catch (e) {}
+  apply(saved);
+  btn.addEventListener('click', function(){
+    apply(body.getAttribute('data-lang') === 'en' ? 'ar' : 'en');
+  });
 })();
 </script>
 </body>
