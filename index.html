@@ -133,6 +133,29 @@ section{margin-bottom:64px}
 .card figure{margin:0;background:#0b0813;border-bottom:1px solid var(--line)}
 .card figure img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top center}
 .card figure.shot img{object-fit:contain;background:#0b0813}
+figure.fig-plate{
+  position:relative;aspect-ratio:16/10;display:grid;place-items:center;overflow:hidden;
+  background:
+    radial-gradient(120% 95% at 50% 0%,rgba(139,92,246,.17),transparent 62%),
+    linear-gradient(180deg,#131020,#0b0813);
+  border-bottom:1px solid var(--line);
+}
+figure.fig-plate::before{
+  content:"";position:absolute;inset:0;opacity:.55;
+  background-image:
+    linear-gradient(var(--line) 1px,transparent 1px),
+    linear-gradient(90deg,var(--line) 1px,transparent 1px);
+  background-size:36px 36px;
+  -webkit-mask-image:radial-gradient(72% 72% at 50% 46%,#000 18%,transparent 100%);
+  mask-image:radial-gradient(72% 72% at 50% 46%,#000 18%,transparent 100%);
+}
+figure.fig-plate i{
+  position:relative;width:98px;height:98px;border-radius:50%;
+  display:grid;place-items:center;font-size:2.35rem;color:var(--purple-soft);
+  border:1px solid var(--line-strong);
+  background:radial-gradient(circle at 50% 28%,rgba(139,92,246,.26),rgba(139,92,246,.05));
+  box-shadow:inset 0 0 34px rgba(139,92,246,.14);
+}
 .card figcaption{
   padding:8px 16px;font-size:.7rem;color:var(--muted);
   border-top:1px solid var(--line);background:rgba(255,255,255,.02);
@@ -392,6 +415,7 @@ body[data-lang="ar"] .eyebrow{letter-spacing:0;text-transform:none;font-size:.78
         </article>
 
         <article class="card">
+          <figure class="fig-plate" role="img" aria-label="University Electronic Portal"><i class="fas fa-building-columns" aria-hidden="true"></i></figure>
           <div class="card-body">
             <span class="eyebrow"><span class="en">Web · University</span><span class="ar">ويب · جامعة</span></span>
             <h3><span class="en">University Electronic Portal</span><span class="ar">البوابة الإلكترونية للجامعة</span></h3>
@@ -404,6 +428,7 @@ body[data-lang="ar"] .eyebrow{letter-spacing:0;text-transform:none;font-size:.78
         </article>
 
         <article class="card">
+          <figure class="fig-plate" role="img" aria-label="Computer Architecture Simulation"><i class="fas fa-microchip" aria-hidden="true"></i></figure>
           <div class="card-body">
             <span class="eyebrow"><span class="en">Embedded · Computer architecture</span><span class="ar">أنظمة مدمجة · معمارية الحاسوب</span></span>
             <h3><span class="en">Computer Architecture Simulation</span><span class="ar">محاكاة معمارية الحاسوب</span></h3>
